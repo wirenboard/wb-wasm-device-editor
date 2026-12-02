@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client';
 import { DeviceSettingsWasm } from './device-settings-wasm';
 import { configI18n } from './i18n/config';
 import 'glyphicons-only-bootstrap/css/bootstrap.min.css';
-import 'bootstrap/dist/css/bootstrap-grid.min.css';
 import '@/assets/styles/index.css';
 
 configure({

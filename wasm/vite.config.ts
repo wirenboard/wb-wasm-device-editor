@@ -6,6 +6,7 @@ import { defineConfig, type Plugin, type PluginOption } from 'vite';
 import commonjs from 'vite-plugin-commonjs';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import svgr from 'vite-plugin-svgr';
+import { languagesPlugin } from '../submodule/homeui/frontend/vite-plugin-languages';
 import { offlineEmbedPlugin } from './vite-plugin-offline-embed';
 
 const homeuiNodeModules = path.resolve(__dirname, '../submodule/homeui/frontend/node_modules');
@@ -106,6 +107,7 @@ export default defineConfig(() => {
     commonjs(),
     svgr({ include: '**/*.svg' }),
     throttleModuleData(),
+    languagesPlugin('en,ru'),
   ];
 
   if (offline) {
@@ -124,14 +126,13 @@ export default defineConfig(() => {
       outDir: path.resolve(__dirname, offline ? 'dist-offline' : 'dist-configurator'),
       emptyOutDir: true,
     },
-
+    css: {
+      postcss: path.resolve(__dirname, '../submodule/homeui/frontend'),
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '../submodule/homeui/frontend/src'),
-
         'glyphicons-only-bootstrap': path.resolve(homeuiNodeModules, 'glyphicons-only-bootstrap'),
-        'bootstrap': path.resolve(homeuiNodeModules, 'bootstrap'),
-
         react: path.resolve(homeuiNodeModules, 'react'),
         'react-dom': path.resolve(homeuiNodeModules, 'react-dom'),
         'react-dom/client': path.resolve(homeuiNodeModules, 'react-dom/client'),
