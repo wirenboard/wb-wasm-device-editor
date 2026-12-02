@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.7](https://github.com/wirenboard/wb-wasm-device-editor/compare/wb-wasm-device-editor-v1.12.6...wb-wasm-device-editor-v1.12.7) (2026-12-02)
+
+
+### Bug Fixes
+
+* **SOFT-7964:** show Monitoring for devices with an empty string channel ([#112](https://github.com/wirenboard/wb-wasm-device-editor/issues/112)) ([a9e9105](https://github.com/wirenboard/wb-wasm-device-editor/commit/a9e910518456ff8a5295c786c9230e900f3fc68b))
+
 ## [1.12.6](https://github.com/wirenboard/wb-wasm-device-editor/compare/wb-wasm-device-editor-v1.12.5...wb-wasm-device-editor-v1.12.6) (2026-11-16)
 
 
